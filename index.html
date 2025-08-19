@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Online</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .quiz-container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #eee;
+      transition: background 0.3s;
+    }
+    .answers button:hover {
+      background: #ddd;
+    }
+    #result {
+      display: none;
+      margin-top: 20px;
+    }
+    #result img {
+      max-width: 200px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Bella scupina</h1>
+    <div id="quiz"></div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Are you a morning or afternoon person?",
+        answers: [
+          { text: "Morning", type: "A" },
+          { text: "Afternoon", type: "B" }
+        ]
+      },
+      {
+        question: "What do you prefer to do in your free time?",
+        answers: [
+          { text: "Sleeping", type: "A" },
+          { text: "Amebying", type: "B" }
+        ]
+      },
+      {
+        question: "What's your favourite animal?",
+        answers: [
+          { text: "Chicken", type: "A" },
+          { text: "Dragon", type: "B" }
+        ]
+      },
+      {
+        question: "If you had only 10 minutes in Koln what would you do?",
+        answers: [
+          { text: "Discover the chapel on my knees", type: "A" },
+          { text: "Visit Pullermann", type: "B" }
+        ]
+      },
+      {
+        question: "What you want to become when you grown up?",
+        answers: [
+          { text: "CEO of a Swiss Company", type: "A" },
+          { text: "STDs Spreader", type: "B" }
+        ]
+      },
+      {
+        question: "Please choose your favourite man",
+        answers: [
+          { text: "Andi", type: "A" },
+          { text: "Julian", type: "B" }
+        ]
+      },
+      {
+        question: "Please choose your favourite holiday destination",
+        answers: [
+          { text: "New Zealand", type: "A" },
+          { text: "Japan", type: "B" }
+        ]
+      }
+    ];
+
+    const results = {
+      A: {
+        text: "Si propr na latra di torchic!",
+        img: "https://i.ibb.co/tpkFTzpC/Ladra.png"
+      },
+      B: {
+        text: "Attenzione Yoshiwerdi! La Ladra e' in agguato.",
+        img: "https://i.ibb.co/wZDMJHrm/Ladra2.png"
+      }
+    };
+
+    let scores = { A: 0, B: 0 };
+    let currentQuestion = 0;
+
+    const quizEl = document.getElementById("quiz");
+    const resultEl = document.getElementById("result");
+
+    function showQuestion() {
+      const q = quizData[currentQuestion];
+      quizEl.innerHTML = `
+        <div class="question"><h2>${q.question}</h2></div>
+        <div class="answers">
+          ${q.answers.map((a, i) => `
+            <button onclick="selectAnswer('${a.type}')">${a.text}</button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function selectAnswer(type) {
+      scores[type]++;
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizEl.style.display = "none";
+      const winner = scores.A >= scores.B ? "A" : "B";
+      resultEl.style.display = "block";
+      resultEl.innerHTML = `
+        <h2>Risultato:</h2>
+        <p>${results[winner].text}</p>
+        <img src="${results[winner].img}" alt="Risultato">
+      `;
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
